@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Mini Translator
+Comment=Ứng dụng dịch thuật thông minh
+# Đường dẫn đến file thực thi (đã đóng gói hoặc file view.py)
+Exec=/home/trung/Desktop/Tkinter/venv/bin/python /home/trung/Desktop/Tkinter/Translate/view.py
+# Đường dẫn đến file ảnh logo của bạn
+Icon=/home/trung/Desktop/Tkinter/Translate/image/translate.png
+Terminal=false
+Categories=Utility;Development;

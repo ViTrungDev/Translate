@@ -3,10 +3,23 @@ from tkinter import *
 from tkinter import ttk  
 from define import *
 import main # Import file logic
+from PIL import Image, ImageTk
 
 # Khởi tạo cửa sổ chính
 root = Tk()
 root.title("Mini Translator")
+
+icon_path = os.path.join(os.path.dirname(__file__), 'image', 'translate.png')
+print(f"--- Đang tìm logo tại: {icon_path}")
+
+if os.path.exists(icon_path):
+    img = Image.open(icon_path)
+    img = img.resize((32, 32)) 
+    photo = ImageTk.PhotoImage(img)
+    root.iconphoto(False, photo)
+    root.icon = photo 
+else:
+    print("❌ Không tìm thấy logo, sử dụng icon mặc định.")
 
 # Thiết lập kích thước từ file define
 try:
@@ -25,7 +38,6 @@ Label(header_frame, text="Auto Detect", font=("Arial", 10, "italic"), fg="gray")
 Label(header_frame, text="➜").pack(side=LEFT, padx=10)
 
 lang_target = StringVar()
-# Thêm đoạn này trước khi tạo combo_lang
 style = ttk.Style()
 style.map('TCombobox', fieldbackground=[('readonly', '#ffffff')]) # Màu nền ô nhập
 style.map('TCombobox', background=[('readonly', '#ffffff')])      # Màu nền nút mũi tên
